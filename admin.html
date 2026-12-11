@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>অ্যাডমিন — নিদাউন নাহদা ইন্টারন্যাশনাল মাদরাসা</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="admin-header">
+  <div style="max-width:720px;margin:0 auto;">
+    <h1>অ্যাডমিন ড্যাশবোর্ড</h1>
+    <p>নিদাউন নাহদা ইন্টারন্যাশনাল মাদরাসা — ওয়েবসাইটের লেখা ও ছবি পরিবর্তন</p>
+    <p><a href="index.html">← ওয়েবসাইটে ফিরে যান</a></p>
+  </div>
+</header>
+
+<main class="admin-wrap">
+
+  <div class="notice-box" id="setupNotice" style="display:none;">
+    Firebase সেটআপ এখনো হয়নি। <code>js/firebase-config.js</code> ফাইলে আসল
+    Firebase কনফিগারেশন বসানো হলে এই পাতা থেকে লগইন করে সব লেখা ও ছবি
+    পরিবর্তন করা যাবে। বিস্তারিত দেখুন <code>README.md</code> ফাইলে।
+  </div>
+
+  <div id="authArea">
+    <p id="authStatus">লগইন অবস্থা যাচাই করা হচ্ছে…</p>
+    <button class="btn" id="signInBtn" style="display:none;">Google দিয়ে লগইন করুন</button>
+    <button class="btn secondary" id="signOutBtn" style="display:none;">লগআউট</button>
+  </div>
+
+  <div class="notice-box" id="deniedArea" style="display:none;">
+    এই অ্যাডমিন পাতায় প্রবেশের অনুমতি নেই। শুধুমাত্র অনুমোদিত ইমেইল দিয়ে
+    লগইন করলে এখান থেকে ওয়েবসাইটের তথ্য পরিবর্তন করা যাবে।
+  </div>
+
+  <form id="adminForm" style="display:none;">
+    <div id="formFields"></div>
+    <p class="status-msg" id="saveStatus"></p>
+    <button type="submit" class="btn" id="saveBtn">সংরক্ষণ করুন</button>
+    <button type="button" class="btn secondary" id="reloadBtn">আবার লোড করুন</button>
+  </form>
+
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
