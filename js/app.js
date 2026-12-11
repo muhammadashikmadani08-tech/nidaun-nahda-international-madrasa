@@ -81,6 +81,9 @@ var DEFAULT_CONTENT = {
       ]
     }
   ],
+  admissionProcess: [
+    "কিন্ডারগার্টেন শাখায় নভেম্বর থেকে আবেদন শুরু ও ডিসেম্বর মাসের মধ্যে ভর্তি কার্যক্রম সম্পন্ন করে পরবর্তী বছরের জানুয়ারী মাস থেকে পাঠদান কার্যক্রম চালু হয়। অন্যান বিভাগে আরবী মাস হিসেবে রমজান থেকে ১০ শাওয়াল পর্যন্ত। হিফজ বিভাগে উভয় সময় ভর্তি কার্যক্রম সম্পন্ন করা যায়।"
+  ],
   admissionBullets: [
     "ভর্তির জন্য মাদরাসার অফিস থেকে ফরম সংগ্রহ করতে হবে।",
     "ভর্তির জন্য লিখিত ও মৌখিক পরীক্ষায় অংশ নিতে হবে।",
@@ -258,6 +261,10 @@ function renderHome(c) {
 function renderLists(c) {
   document.getElementById("goalsList").innerHTML = bulletList(c.goals);
   document.getElementById("featuresList").innerHTML = bulletList(c.features);
+  document.getElementById("admissionProcessText").innerHTML =
+    isNonEmptyArray(c.admissionProcess)
+      ? c.admissionProcess.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("")
+      : '<p class="empty-note">তথ্য যুক্ত করা হয়নি।</p>';
   document.getElementById("admissionBullets").innerHTML = bulletList(c.admissionBullets);
   document.getElementById("admissionDocs").innerHTML = bulletList(c.admissionDocs);
   document.getElementById("uniformText").textContent = c.uniform || "—";
