@@ -11,6 +11,7 @@ var DEFAULT_CONTENT = {
   regNo: "",
   address: "",
   locationShort: "",
+  introSlogan: "কুরআন, সুন্নাহ, নৈতিক ও আধুনিক জ্ঞানের সমন্বয়ে গড়ে উঠুক আলোকিত প্রজন্ম।",
   introFacts: [
     "মেয়েদের শাখায় পাঠদান করেন শুধুই (নারী) উস্তাযাগণ,",
     "প্লে থেকে ৫ন শ্রেণী ওয়ান আওয়ার মাকতাব (স্কুল এর শিক্ষার্থীদের জন্য),",
@@ -241,6 +242,7 @@ function renderHeader(c) {
 }
 
 function renderHome(c) {
+  document.getElementById("introSlogan").textContent = c.introSlogan || "";
   var facts = [];
   if (c.established) facts.push('<span class="lbl">প্রতিষ্ঠাকাল:</span> ' + esc(c.established));
   if (c.regNo) facts.push('<span class="lbl">রেজি. নং:</span> ' + esc(c.regNo));
