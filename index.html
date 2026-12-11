@@ -171,10 +171,17 @@
 </main>
 
 <nav class="bottom-nav" aria-label="প্রধান মেনু">
-  <button data-goto="home"><span class="nav-ico">⌂</span><span class="nav-label">হোম</span></button>
-  <button data-goto="departments"><span class="nav-ico">▤</span><span class="nav-label">বিভাগ সমূহ</span></button>
-  <button data-goto="admission"><span class="nav-ico">✎</span><span class="nav-label">ভর্তি তথ্য</span></button>
-  <a href="admin.html"><span class="nav-ico">⇥</span><span class="nav-label">লগইন</span></a>
+  <button class="nav-fixed" data-goto="home"><span class="nav-ico">⌂</span><span class="nav-label">হোম</span></button>
+  <div class="nav-scroll">
+    <button data-goto="departments"><span class="nav-ico">▤</span><span class="nav-label">বিভাগ সমূহ</span></button>
+    <button data-goto="admission"><span class="nav-ico">✎</span><span class="nav-label">ভর্তি তথ্য</span></button>
+    <button data-goto="features"><span class="nav-ico">✦</span><span class="nav-label">শিক্ষা বৈশিষ্ট্য</span></button>
+    <button data-goto="goals"><span class="nav-ico">◎</span><span class="nav-label">লক্ষ্য ও উদ্দেশ্য</span></button>
+    <button data-goto="fees"><span class="nav-ico">৳</span><span class="nav-label">খরচের তালিকা</span></button>
+    <button data-goto="rules"><span class="nav-ico">☰</span><span class="nav-label">ছাত্র ও অভিভাবকদের জ্ঞাতব্য</span></button>
+    <button data-goto="contact"><span class="nav-ico">✆</span><span class="nav-label">যোগাযোগ</span></button>
+  </div>
+  <a class="nav-fixed" href="admin.html"><span class="nav-ico">⇥</span><span class="nav-label">লগইন</span></a>
 </nav>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
