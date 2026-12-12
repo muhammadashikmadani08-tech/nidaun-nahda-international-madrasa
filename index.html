@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 
@@ -51,7 +51,29 @@
 
   <!-- ================= HOME ================= -->
   <section class="view" data-view="home">
-    <div id="heroImageWrap"></div>
+    <div class="top-strip" id="topStrip"></div>
+
+    <div class="slider" id="homeSlider" aria-label="ছবি ও বার্তা">
+      <div class="slides" id="sliderSlides"></div>
+      <button class="slide-arrow prev" id="slidePrev" aria-label="আগেরটি">❮</button>
+      <button class="slide-arrow next" id="slideNext" aria-label="পরেরটি">❯</button>
+      <div class="slide-dots" id="sliderDots"></div>
+    </div>
+
+    <div class="section-head">
+      <h2 id="whyHeading">কেন নিদাউন নাহদা ইন্টারন্যাশনাল মাদরাসা</h2>
+    </div>
+    <div class="section-text" id="aboutParagraphs"></div>
+
+    <div class="section-head">
+      <h2>যে কারণে নিদাউন নাহদা অনন্য</h2>
+    </div>
+    <div class="feature-grid" id="homeFeatures"></div>
+
+    <div class="section-head">
+      <h2>মাদরাসার সুযোগ-সুবিধাসমূহ</h2>
+    </div>
+    <div class="facility-grid" id="homeFacilities"></div>
 
     <div class="card has-pill">
       <div class="pill-heading"><span>সংক্ষিপ্ত পরিচিতি</span></div>
@@ -66,19 +88,20 @@
             <rect x="81" y="36" width="7" height="48" fill="#1b2a7a"></rect>
             <path d="M84.5 22 L89 32 L84.5 37 L80 32 Z" fill="#f5a623"></path>
             <rect x="8" y="84" width="84" height="5" rx="2" fill="#f5a623"></rect>
-                      </svg>
+          </svg>
           <p class="intro-slogan" id="introSlogan"></p>
         </div>
         <ul class="fact-list" id="introFacts"></ul>
       </div>
     </div>
 
-    <div class="card has-pill">
-      <div class="pill-heading"><span>আমাদের কথা</span></div>
-      <div class="section-text" id="aboutParagraphs"></div>
+    <div class="card">
+      <h3 class="sub-heading">আমাদের সাথে যোগাযোগ</h3>
+      <div id="homeContact"></div>
+      <button class="btn" data-goto="contact" style="margin-top:12px;">যোগাযোগের পাতা দেখুন</button>
     </div>
 
-    </section>
+  </section>
 
   <!-- ================= GOALS ================= -->
   <section class="view" data-view="goals">
