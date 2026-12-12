@@ -18,7 +18,7 @@ var DEFAULT_CONTENT = {
     "মেয়ে শাখা, নাযিরা-হিফজ বিভাগ মাদানী নিসাব ও NCTB পাঠ্যক্রমের সমন্বিত,",
     "কিতাব বিভাগ ১ম বর্ষ থেকে ৫ম বর্ষ পর্যাক্রমে দারুল হাদিস",
     "ডিপ্লোমা ইন ইসলামিক শরী'আহ ফরযে আইন কোর্স,"
-  ],    
+  ],
   aboutParagraphs: [
     "এই মাদরাসায় শিক্ষার্থীদের কুরআন, ইসলামি জ্ঞান ও নৈতিক শিক্ষার পাশাপাশি যুগোপযোগী সাধারণ শিক্ষা দেওয়ার চেষ্টা করা হয়।",
     "অভিজ্ঞ শিক্ষকমণ্ডলীর তত্ত্বাবধানে শিক্ষার্থীদের পড়াশোনা, আমল-আখলাক ও চরিত্র গঠনের প্রতি যত্ন নেওয়া হয়।"
@@ -232,13 +232,74 @@ function renderHeader(c) {
   }
   var notice = document.getElementById("noticeBar");
   notice.textContent = c.noticeText || "";
-  var heroWrap = document.getElementById("heroImageWrap");
-  if (c.heroImageUrl) {
-    heroWrap.innerHTML = '<img src="' + esc(c.heroImageUrl) + '" alt="" style="width:100%;border-radius:14px;display:block;margin-top:14px;">';
-  } else {
-    heroWrap.innerHTML = "";
+
+  var strip = document.getElementById("topStrip");
+  if (strip) {
+    var parts = [];
+    (c.phones || []).forEach(function (p) {
+      var tel = String(p).replace(/[^0-9+]/g, "");
+      parts.push('<span>ফোন: <a href="tel:' + esc(tel) + '">' + esc(p) + "</a></span>");
+    });
+    if (c.facebookPage) {
+      parts.push('<span><a href="' + esc(c.facebookPage) + '" target="_blank" rel="noopener">ফেসবুক পেজ</a></span>');
+    }
+    strip.innerHTML = parts.join("");
   }
+
+  renderSlider(c);
   document.title = c.nameBn;
+}
+
+var sliderIndex = 0;
+
+function renderSlider(c) {
+  var track = document.getElementById("sliderSlides");
+  var dots = document.getElementById("sliderDots");
+  if (!track) return;
+  var slides = [];
+  if (c.heroImageUrl) {
+    slides.push('<div class="slide has-photo"><img src="' + esc(c.heroImageUrl) + '" alt=""></div>');
+  }
+  slides.push(
+    '<div class="slide"><span class="slide-tag">' + esc(c.nameBn) + "</span><h3>" +
+    esc(c.introSlogan || c.tagline || "") + "</h3><p>" + esc(c.tagline || "") + "</p></div>"
+  );
+  var firstFact = (c.introFacts || [])[0] || "";
+  if (firstFact) {
+    slides.push('<div class="slide"><span class="slide-tag">সংক্ষিপ্ত পরিচিতি</span><h3>' +
+      esc(firstFact) + "</h3></div>");
+  }
+  var adm = (c.admissionProcess || [])[0] || "";
+  if (adm) {
+    slides.push('<div class="slide"><span class="slide-tag">ভর্তি তথ্য</span><h3>' +
+      esc(adm.slice(0, 160)) + "</h3></div>");
+  }
+  track.innerHTML = slides.join("");
+  sliderIndex = 0;
+  if (dots) {
+    dots.innerHTML = slides.map(function (_, i) {
+      return '<button type="button" data-slide="' + i + '" aria-label="স্লাইড ' + (i + 1) + '"></button>';
+    }).join("");
+    dots.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () { goSlide(parseInt(b.getAttribute("data-slide"), 10)); });
+    });
+  }
+  goSlide(0);
+}
+
+function goSlide(i) {
+  var track = document.getElementById("sliderSlides");
+  var dots = document.getElementById("sliderDots");
+  if (!track) return;
+  var count = track.children.length;
+  if (!count) return;
+  sliderIndex = ((i % count) + count) % count;
+  track.style.transform = "translateX(-" + (sliderIndex * 100) + "%)";
+  if (dots) {
+    dots.querySelectorAll("button").forEach(function (b, j) {
+      b.classList.toggle("on", j === sliderIndex);
+    });
+  }
 }
 
 function renderHome(c) {
@@ -258,6 +319,56 @@ function renderHome(c) {
     isNonEmptyArray(c.aboutParagraphs)
       ? c.aboutParagraphs.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("")
       : '<p class="empty-note">তথ্য যুক্ত করা হয়নি।</p>';
+
+  var why = document.getElementById("whyHeading");
+  if (why) why.textContent = "কেন " + c.nameBn;
+
+  var featWrap = document.getElementById("homeFeatures");
+  if (featWrap) {
+    featWrap.innerHTML = isNonEmptyArray(c.features)
+      ? c.features.map(function (f, i) {
+          var num = ("0" + (i + 1)).slice(-2);
+          var text = String(f);
+          var head = text.length > 90 ? text.slice(0, 90) + "…" : text;
+          return '<article class="feature-card"><div class="feature-num">' + num + "</div><h3>" +
+            esc(head) + "</h3>" +
+            (text.length > 90 ? "<p>" + esc(text) + "</p>" : "") +
+            '<button type="button" class="more-link" data-goto="features">আরও দেখুন ›</button></article>';
+        }).join("")
+      : '<p class="empty-note">তথ্য যুক্ত করা হয়নি।</p>';
+    featWrap.querySelectorAll("[data-goto]").forEach(function (btn) {
+      btn.addEventListener("click", function () { showView(btn.getAttribute("data-goto")); });
+    });
+  }
+
+  // Facilities: only facts already supplied in the features list — no new claims.
+  var facWrap = document.getElementById("homeFacilities");
+  if (facWrap) {
+    var picks = [
+      { title: "আবাসিক ও ডে-কেয়ার ব্যবস্থা", idx: 0 },
+      { title: "নিরাপত্তা ব্যবস্থা", idx: 15 },
+      { title: "ক্যান্টিন ব্যবস্থা", idx: 16 },
+      { title: "অভিভাবকদের জন্য আলাদা অফিসকক্ষ", idx: 17 }
+    ];
+    facWrap.innerHTML = picks.map(function (p) {
+      var text = (c.features || [])[p.idx] || "";
+      return '<article class="facility-card"><h3>' + esc(p.title) + "</h3><p>" +
+        (text ? esc(text) : "তথ্য যুক্ত করা হয়নি।") + "</p></article>";
+    }).join("");
+  }
+
+  var homeContact = document.getElementById("homeContact");
+  if (homeContact) {
+    var bits = [];
+    (c.phones || []).forEach(function (p) {
+      var tel = String(p).replace(/[^0-9+]/g, "");
+      bits.push('<div class="contact-item"><a href="tel:' + esc(tel) + '">' + esc(p) + "</a></div>");
+    });
+    if (c.address) bits.push('<div class="contact-item">' + esc(c.address) + "</div>");
+    homeContact.innerHTML = bits.length
+      ? bits.join("")
+      : '<p class="empty-note">ফোন নম্বর ও ঠিকানা যুক্ত করা হয়নি।</p>';
+  }
 }
 
 function renderLists(c) {
@@ -370,5 +481,9 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-back]").forEach(function (btn) {
     btn.addEventListener("click", function () { showView("home"); });
   });
+  var prev = document.getElementById("slidePrev");
+  var next = document.getElementById("slideNext");
+  if (prev) prev.addEventListener("click", function () { goSlide(sliderIndex - 1); });
+  if (next) next.addEventListener("click", function () { goSlide(sliderIndex + 1); });
   showView("home");
 });
