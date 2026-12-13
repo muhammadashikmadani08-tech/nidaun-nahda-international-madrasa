@@ -9,8 +9,8 @@ var DEFAULT_CONTENT = {
   tagline: "আন্তর্জাতিক শিক্ষামান সমৃদ্ধ মাদরাসা",
   established: "",
   regNo: "",
-  address: "",
-  locationShort: "",
+  address: "কোনাখোলা, পেট্রোল পাম্পের বিপরীতে, কেরানীগঞ্জ, ঢাকা-১৩১০",
+  locationShort: "কেরানীগঞ্জ, ঢাকা",
   introSlogan: "কুরআন, সুন্নাহ, নৈতিক ও আধুনিক জ্ঞানের সমন্বয়ে গড়ে উঠুক আলোকিত প্রজন্ম।",
   introFacts: [
     "মেয়েদের শাখায় পাঠদান করেন শুধুই (নারী) উস্তাযাগণ,",
@@ -132,8 +132,9 @@ var DEFAULT_CONTENT = {
     "আর্থিক লেনদেন অভিভাবককেই করতে হবে।",
     "ভর্তির পর ভর্তি বাতিল করতে চাইলে জমাকৃত অর্থ ফেরতযোগ্য নয়।"
   ],
-  phones: [],
+  phones: ["01877406663", "01601009221"],
   facebookPage: "",
+  contactEmail: "nidaunnahda@gmail.com",
   meetingTime: "",
   logoUrl: "",
   heroImageUrl: "",
@@ -434,6 +435,9 @@ function renderContact(c) {
     fb.innerHTML = '<a href="' + esc(c.facebookPage) + '" target="_blank" rel="noopener">ফেসবুক পেজ</a>';
   } else {
     fb.innerHTML = '<span class="empty-note">ফেসবুক পেজ যুক্ত করা হয়নি।</span>';
+  }
+  if (c.contactEmail) {
+    fb.innerHTML += '<br><a href="mailto:' + esc(c.contactEmail) + '">' + esc(c.contactEmail) + "</a>";
   }
   document.getElementById("meetingTime").textContent = c.meetingTime || "—";
 }
